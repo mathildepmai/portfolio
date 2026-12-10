@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathilde Nguyen — Data Analyst & Marketing Digital</title>
+
+  <!-- Google Fonts : Instrument Serif (Regular & Italic), Plus Jakarta Sans & Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===================================================================== */
+    /* VARIABLES DE COULEURS : LINEN (#f4efe7) & SMOKY BLUE (#8c9dad)        */
+    /* ===================================================================== */
+    :root {
+      --bg-main: #f4efe7;
+      --bg-surface: #ece5da;
+      --bg-card: #faf7f2;
+      --bg-pill: #efe9df;
+      --ink-display: #8c9dad;
+      --ink-body: #4b5c6b;
+      --ink-muted: #768796;
+      --border-soft: rgba(140, 157, 173, 0.35);
+      --border-strong: rgba(140, 157, 173, 0.72);
+      --star-fill: #8c9dad;
+      --shadow-paper: 0 10px 28px -12px rgba(75, 92, 107, 0.14);
+    }
+
+    body.theme-smoky {
+      --bg-main: #8c9dad;
+      --bg-surface: #7e90a1;
+      --bg-card: #8395a6;
+      --bg-pill: #798b9c;
+      --ink-display: #f4efe7;
+      --ink-body: #f4efe7;
+      --ink-muted: rgba(244, 239, 231, 0.84);
+      --border-soft: rgba(244, 239, 231, 0.34);
+      --border-strong: rgba(244, 239, 231, 0.75);
+      --star-fill: #f4efe7;
+      --shadow-paper: 0 12px 30px -12px rgba(32, 43, 54, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image: radial-gradient(var(--border-soft) 1px, transparent 1px);
+      background-size: 26px 26px;
+      color: var(--ink-body);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    /* Marges latérales généreuses pour ne jamais coller aux bords de l'écran */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-left: clamp(1.5rem, 6vw, 4.5rem);
+      padding-right: clamp(1.5rem, 6vw, 4.5rem);
+    }
+
+    .stage {
+      flex: 1;
+      position: relative;
+      z-index: 10;
+      padding-top: 1.75rem;
+      padding-bottom: 2.5rem;
+    }
+
+    /* Typographies éditoriales */
+    .display-title,
+    .font-serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      color: var(--ink-display);
+    }
+
+    .font-serif-italic {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    .editorial-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* ===================================================================== */
+    /* BARRE SUPÉRIEURE                                                      */
+    /* ===================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px dashed var(--border-soft);
+      padding: 0.9rem 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-group,
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--ink-display);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--ink-display);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .pill-btn-solid {
+      background-color: var(--ink-display);
+      color: var(--bg-main);
+      border-color: var(--ink-display);
+    }
+
+    /* ===================================================================== */
+    /* ACCUEIL & GRILLE DES 4 DOSSIERS DE MÊME TAILLE                        */
+    /* ===================================================================== */
+    .hero-section {
+      text-align: center;
+      max-width: 680px;
+      margin: 0.5rem auto 2.5rem;
+    }
+
+    .hero-headline {
+      font-size: clamp(3.3rem, 7vw, 5.4rem);
+      line-height: 0.98;
+      margin: 0.45rem 0 0.65rem;
+    }
+
+    .hero-tagline {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      color: var(--ink-display);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-desc {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--ink-body);
+    }
+
+    .folders-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 1.35rem;
+      max-width: 960px;
+      margin: 0 auto 2rem;
+    }
+
+    @media (max-width: 960px) {
+      .folders-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 720px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .folders-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .folder-card {
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .folder-card:hover {
+      transform: translateY(-7px) rotate(var(--tilt, -1deg));
+    }
+
+    .folder-tab {
+      align-self: flex-start;
+      padding: 0.32rem 0.95rem;
+      border-radius: 14px 14px 0 0;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-bottom: none;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-display);
+      margin-left: 0.65rem;
+    }
+
+    .folder-body {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 1.4rem;
+      min-height: 225px;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-paper);
+      position: relative;
+      transition: border-color 0.25s ease, background-color 0.45s ease;
+    }
+
+    .folder-card:hover .folder-body {
+      border-color: var(--border-strong);
+    }
+
+    .folder-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 2rem;
+      color: var(--ink-display);
+      line-height: 1.05;
+      margin-bottom: 0.35rem;
+    }
+
+    .folder-sub {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--ink-body);
+    }
+
+    .folder-preview-strip {
+      width: 100%;
+      margin: 0.85rem 0;
+      padding: 0.65rem 0.8rem;
+      border-radius: 14px;
+      background-color: var(--bg-pill);
+      border: 1px dashed var(--border-soft);
+      font-size: 0.74rem;
+      color: var(--ink-body);
+    }
+
+    /* ===================================================================== */
+    /* CARTES, GRILLES & ÉLÉMENTS PAPIER                                     */
+    /* ===================================================================== */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.65rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .section-title {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1;
+      margin-top: 0.25rem;
+    }
+
+    .paper-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 1.45rem;
+      box-shadow: var(--shadow-paper);
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.45s ease;
+    }
+
+    .project-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .grid-about {
+      display: grid;
+      grid-template-columns: minmax(260px, 315px) 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid-about {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 860px) {
+      .snapshot-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .polaroid-frame {
+      background-color: #ffffff;
+      color: #4b5c6b;
+      padding: 1rem 1rem 1.25rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-paper);
+      width: 100%;
+      max-width: 310px;
+      transform: rotate(-1.5deg);
+    }
+
+    .polaroid-photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .sticky-note {
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 18px;
+      padding: 1.15rem;
+      transform: rotate(var(--note-rot, 1deg));
+      box-shadow: var(--shadow-paper);
+    }
+
+    .washi-strip {
+      width: 76px;
+      height: 18px;
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-soft);
+      border-radius: 4px;
+      margin: -24px auto 12px;
+      transform: rotate(-1.6deg);
+    }
+
+    .tag-chip {
+      display: inline-block;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      background-color: var(--bg-pill);
+      border: 1px solid var(--border-soft);
+      font-size: 0.76rem;
+      color: var(--ink-body);
+    }
+
+    .input-field {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-main);
+      color: var(--ink-body);
+      font-family: inherit;
+      outline: none;
+    }
+
+    /* ===================================================================== */
+    /* ÉTOILES 5 BRANCHES FLOTTANTES & INTERACTIVES                          */
+    /* ===================================================================== */
+    #stars-field {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .floating-star-wrap {
+      position: absolute;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.25s ease-out;
+    }
+
+    .floating-star-svg {
+      fill: var(--star-fill);
+      opacity: 0.78;
+      animation: floatStar var(--dur, 6s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+      transition: fill 0.45s ease, transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .floating-star-wrap:hover .floating-star-svg {
+      opacity: 1;
+      transform: scale(1.25) rotate(18deg);
+    }
+
+    @keyframes floatStar {
+      0% {
+        transform: translate(0, 0) rotate(var(--rot-a, -8deg));
+      }
+      100% {
+        transform: translate(var(--dx, 10px), var(--dy, -12px)) rotate(var(--rot-b, 10deg));
+      }
+    }
+
+    .burst-star {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      fill: var(--star-fill);
+      animation: starBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes starBurst {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.25) rotate(90deg);
+      }
+    }
+
+    #star-fact-bubble {
+      position: fixed;
+      z-index: 55;
+      transform: translate(-50%, -125%) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+      background-color: var(--bg-card);
+      color: var(--ink-display);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      box-shadow: var(--shadow-paper);
+      white-space: nowrap;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #star-fact-bubble.visible {
+      opacity: 1;
+      transform: translate(-50%, -135%) scale(1);
+    }
+
+    /* ===================================================================== */
+    /* MODALES, PIED DE PAGE, TOAST & IMPRESSION PDF                         */
+    /* ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(44, 58, 71, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background-color: var(--bg-card);
+      color: var(--ink-body);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 1.65rem;
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.25);
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 10;
+      border-top: 1px dashed var(--border-soft);
+      padding: 1.1rem 0;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 70;
+      background-color: var(--ink-display);
+      color: var(--bg-main);
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .view-animate {
+      animation: fadeUp 0.35s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cv-sheet,
+      #cv-sheet * {
+        visibility: visible;
+      }
+      #cv-sheet {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        border: none !important;
+        padding: 0.5cm !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COUCHE D'ÉTOILES 5 BRANCHES FLOTTANTES & INTERACTIVES -->
+  <div id="stars-field" aria-hidden="false"></div>
+
+  <!-- BULLE MANUSCRITE AU CLIC SUR UNE ÉTOILE -->
+  <div id="star-fact-bubble" role="status" aria-live="polite"></div>
+
+  <!-- ===================================================================== -->
+  <!-- BARRE SUPÉRIEURE ÉDITORIALE                                           -->
+  <!-- ===================================================================== -->
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="brand-group">
+        <button id="back-home-btn" class="pill-btn" style="display: none;" onclick="navigate('home')">
+          ← bureau
+        </button>
+        <button class="brand-btn" onclick="navigate('home')">
+          <span>mathilde's digital portfolio</span>
+          <span style="font-style: normal; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; opacity: 0.75;">• paris</span>
+        </button>
+      </div>
+
+      <div class="controls-group">
+        <!-- Bouton bascule Linen (#f4efe7) <-> Smoky Blue (#8c9dad) -->
+        <button id="theme-toggle-btn" class="pill-btn" onclick="toggleTheme()" title="Inverser la palette Linen / Smoky Blue">
+          <span id="theme-swatch" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#8c9dad;border:1px solid currentColor;"></span>
+          <span id="theme-label">Smoky Blue</span>
+        </button>
+
+        <!-- Bouton Aperçu CV -->
+        <button class="pill-btn pill-btn-solid" onclick="openCvModal()">
+          Aperçu CV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SCÈNE PRINCIPALE DYNAMIQUE                                            -->
+  <!-- ===================================================================== -->
+  <main id="app-stage" class="stage container"></main>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION CONTACT COMPACTE EN BAS DE PAGE                               -->
+  <!-- ===================================================================== -->
+  <section id="contact-bottom" class="container" style="position:relative;z-index:10;padding-bottom:2rem;">
+    <div class="paper-card" style="border-style:dashed;padding:1.1rem 1.4rem;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.85rem;">
+        <div>
+          <h2 class="display-title" style="font-size:1.85rem;line-height:1.05;">
+            Échangeons <span class="font-serif-italic">ensemble</span>
+          </h2>
+          <p style="font-size:0.78rem;color:var(--ink-muted);margin-top:0.2rem;">
+            Disponible pour un premier emploi (CDI) • Paris & Île-de-France • Permis B
+          </p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;">
+          <button class="pill-btn" onclick="copyText('mathilde.rsb@gmail.com', 'Email copié')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            <span>mathilde.rsb@gmail.com</span>
+          </button>
+
+          <button class="pill-btn" onclick="copyText('07.81.10.64.15', 'Numéro copié')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            <span>07.81.10.64.15</span>
+          </button>
+
+          <button id="toggle-contact-form-btn" class="pill-btn pill-btn-solid" onclick="toggleCompactContactForm()">
+            Envoyer un message
+          </button>
+        </div>
+      </div>
+
+      <!-- Petit formulaire compact dépliable uniquement au clic -->
+      <div id="compact-contact-drawer" style="display:none;margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border-soft);">
+        <form onsubmit="handleQuickMail(event)" style="display:flex;flex-direction:column;gap:0.7rem;">
+          <div class="grid-2" style="gap:0.75rem;">
+            <div>
+              <label class="editorial-sub" style="display:block;margin-bottom:0.25rem;">Votre nom / Entreprise *</label>
+              <input id="mail-sender" type="text" required class="input-field" style="padding:0.55rem 0.85rem;font-size:0.82rem;" placeholder="Ex: Claire Dupont — Entreprise" />
+            </div>
+            <div>
+              <label class="editorial-sub" style="display:block;margin-bottom:0.25rem;">Objet de l'échange</label>
+              <select id="mail-subject" class="input-field" style="padding:0.55rem 0.85rem;font-size:0.82rem;">
+                <option value="Opportunité CDI — Data Analyst">Opportunité CDI — Data Analyst</option>
+                <option value="Opportunité CDI — Marketing Digital & Data">Opportunité CDI — Marketing Digital & Data</option>
+                <option value="Proposition d'entretien">Proposition d'entretien</option>
+                <option value="Collaboration / Freelance">Collaboration / Freelance</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:flex-end;">
+            <div style="flex:1;min-width:240px;">
+              <label class="editorial-sub" style="display:block;margin-bottom:0.25rem;">Votre message *</label>
+              <textarea id="mail-body" rows="2" required class="input-field" style="padding:0.55rem 0.85rem;font-size:0.82rem;" placeholder="Bonjour Mathilde, nous aimerions échanger avec vous au sujet d'une opportunité..."></textarea>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+              <button type="submit" class="pill-btn pill-btn-solid">
+                Ouvrir l'email
+              </button>
+              <button type="button" class="pill-btn" onclick="copyComposedMessage()">
+                Copier le texte
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PIED DE PAGE                                                          -->
+  <!-- ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+      <span>© 2026 — Mathilde Nguyen • Data Analyst & Marketing Digital</span>
+      <span>Paris & Île-de-France • Permis B • <button onclick="openCvModal()" style="background:none;border:none;color:var(--ink-display);text-decoration:underline;cursor:pointer;font-family:inherit;font-size:inherit;">CV PDF</button></span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE DÉTAILLÉE DES PROJETS                                          -->
+  <!-- ===================================================================== -->
+  <div id="project-modal" class="modal-backdrop" onclick="if(event.target===this) closeProjectModal()">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <span class="editorial-sub">Fiche Projet Détaillée</span>
+        <button class="pill-btn" onclick="closeProjectModal()">Fermer</button>
+      </div>
+      <div id="project-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE APERÇU CV IMPRIMABLE PDF                                       -->
+  <!-- ===================================================================== -->
+  <div id="cv-modal" class="modal-backdrop" onclick="if(event.target===this) closeCvModal()">
+    <div class="modal-panel" style="max-width: 860px;">
+      <div class="no-print" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;padding-bottom:1rem;margin-bottom:1.25rem;border-bottom:1px dashed var(--border-soft);">
+        <span class="editorial-sub">CV_Mathilde_Nguyen_Data_Analyst.pdf</span>
+        <div style="display:flex;gap:0.5rem;">
+          <button class="pill-btn pill-btn-solid" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+          <button class="pill-btn" onclick="closeCvModal()">Fermer</button>
+        </div>
+      </div>
+
+      <!-- Feuille CV épurée -->
+      <div id="cv-sheet" style="background:#ffffff;color:#2c3a47;border-radius:18px;padding:1.75rem;border:1px solid #d5dde5;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;padding-bottom:1rem;border-bottom:2px solid #8c9dad;">
+          <div>
+            <h1 style="font-family:'Instrument Serif',serif;font-size:2.6rem;font-weight:400;color:#526577;line-height:1;">MATHILDE NGUYEN</h1>
+            <p style="font-size:0.78rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#8c9dad;margin-top:0.35rem;">
+              Data Analyst • Marketing Digital & BI
+            </p>
+          </div>
+          <div style="font-size:0.78rem;line-height:1.6;color:#526577;">
+            <p><strong>07.81.10.64.15</strong></p>
+            <p><strong>mathilde.rsb@gmail.com</strong></p>
+            <p>Paris & Île-de-France • Permis B</p>
+          </div>
+        </div>
+
+        <p style="font-size:0.82rem;line-height:1.6;background:#f4efe7;padding:0.85rem 1rem;border-radius:12px;margin:1rem 0;color:#3d4f60;">
+          Diplômée d'un Master Marketing Digital & Data Analytics (2 ans d'expérience en environnement bancaire), j'allie analyse de données, Business Intelligence (SQL, Python, Power BI, Tableau) et compréhension métier pour automatiser les reportings, fiabiliser les processus et piloter la performance.
+        </p>
+
+        <div style="margin-bottom:1.1rem;">
+          <h2 style="font-family:'Instrument Serif',serif;font-size:1.35rem;color:#526577;border-bottom:1px dashed #8c9dad;padding-bottom:0.2rem;margin-bottom:0.55rem;">Compétences Clés</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.55rem;font-size:0.78rem;line-height:1.5;">
+            <p><strong>Analyse & Programmation :</strong> SQL (requêtage, extraction, manipulation), Python (analyse de données, notions ML), Excel avancé (TCD, fonctions avancées), analyse statistique.</p>
+            <p><strong>BI & Data Visualization :</strong> Power BI, Tableau, Google Analytics, tableaux de bord interactifs, définition et suivi de KPIs.</p>
+            <p><strong>Automatisation & Gestion :</strong> Make, SharePoint, Shopify, CRM/ERP (Contal), Trello, coordination transverse (métiers, IT, conformité).</p>
+            <p><strong>Création & Langues :</strong> Suite Adobe (Photoshop, Illustrator), Canva, CapCut, Outils IA • Français (natif), Anglais (courant - Dublin).</p>
+          </div>
+        </div>
+
+        <div style="margin-bottom:1.1rem;">
+          <h2 style="font-family:'Instrument Serif',serif;font-size:1.35rem;color:#526577;border-bottom:1px dashed #8c9dad;padding-bottom:0.2rem;margin-bottom:0.65rem;">Expériences Professionnelles</h2>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;font-size:0.78rem;line-height:1.5;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-weight:700;">
+                <span>Chargée de Projets Digitaux, Support Relation Client & Formation (Alternance) — SOCIÉTÉ GÉNÉRALE</span>
+                <span style="color:#8c9dad;">Sept. 2023 – Sept. 2025 (2 ans)</span>
+              </div>
+              <ul style="padding-left:1.1rem;margin-top:0.2rem;">
+                <li>Pilotage des SLA et suivi des workflows d'onboarding pour plusieurs centaines de clients B2B (périmètre BDDF & Post-Trade).</li>
+                <li>Coordination transverse entre 4 pôles (Commerce, Middle Office, Conformité, IT) sur SG Markets & SG Confirmation et fiabilisation des données clients.</li>
+                <li>Rédaction de +15 modes opératoires et animation de formations auprès de 3 hubs internationaux (Bucarest, Bangalore, Varsovie).</li>
+              </ul>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-weight:700;">
+                <span>Chargée de Marketing Digital & Performance (Freelance) — AGENCE SLINK</span>
+                <span style="color:#8c9dad;">2025</span>
+              </div>
+              <p style="margin-top:0.15rem;">Production de +25 contenus vidéo social-first, optimisation de la portée organique et suivi hebdomadaire des KPIs (engagement, rétention, complétion).</p>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-weight:700;">
+                <span>Coordinatrice Ingénierie Pédagogique & Processus (Stage international) — CONFORT EXPERT (Canada)</span>
+                <span style="color:#8c9dad;">Mars 2023 – Juil. 2023 (5 mois)</span>
+              </div>
+              <p style="margin-top:0.15rem;">Audit et centralisation à 100 % de la base documentaire sur SharePoint (3 référentiels bilingues FR/EN) et formation des équipes ventes/relation client au CRM/ERP Contal.</p>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-weight:700;">
+                <span>Assistante Marketing Opérationnel (Stage) — ETS NEGRE</span>
+                <span style="color:#8c9dad;">Mai 2021 – Juil. 2021 (2 mois)</span>
+              </div>
+              <p style="margin-top:0.15rem;">Segmentation de la base clients sous Excel (facturation & zones géographiques), création de brochures (4 pôles) et 3 variantes d'emailing de réactivation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;font-size:0.78rem;line-height:1.5;">
+          <div>
+            <h2 style="font-family:'Instrument Serif',serif;font-size:1.3rem;color:#526577;border-bottom:1px dashed #8c9dad;padding-bottom:0.2rem;margin-bottom:0.45rem;">Formation Académique</h2>
+            <p><strong>Master Digital Marketing & Data Analytics (Bi-cursus)</strong> — EMLV & IIM (2023 – 2025)</p>
+            <p style="margin-top:0.35rem;"><strong>Échange Universitaire (6 mois)</strong> — Dorset College, Dublin, Irlande (2022)</p>
+            <p style="margin-top:0.35rem;"><strong>Programme Grande École</strong> — EMLV (2020 – 2023)</p>
+          </div>
+          <div>
+            <h2 style="font-family:'Instrument Serif',serif;font-size:1.3rem;color:#526577;border-bottom:1px dashed #8c9dad;padding-bottom:0.2rem;margin-bottom:0.45rem;">Certifications & Engagements</h2>
+            <p><strong>Certifications :</strong> Google Analytics & Data, Fondamentaux du Marketing Numérique (Google), Design Thinking Certificate.</p>
+            <p style="margin-top:0.3rem;"><strong>Bénévolat :</strong> Association AIDA (lutte contre le cancer) — Recrutement RH et onboarding des volontaires.</p>
+            <p style="margin-top:0.3rem;"><strong>Intérêts :</strong> Piano (depuis l'âge de 6 ans), montage vidéo, voyages (Canada, Japon, Malaisie, Irlande, Europe).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION TOAST -->
+  <div id="toast" role="status">Copié !</div>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIQUE JAVASCRIPT : ÉTOILES FLOTTANTES, THÈMES, DONNÉES & VUES       -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. ÉTAT GLOBAL & ANECDOTES DES ÉTOILES FLOTTANTES
+    // -----------------------------------------------------------------------
+    // Place le fichier IMG_8901.jpg dans le même dossier que index.html sur GitHub
+    const DEFAULT_PHOTO_URL = 'IMG_8901.jpg';
+    const PHOTO_STORAGE_KEY = 'mathilde_nguyen_polaroid_photo';
+
+    let currentView = 'home';
+    let currentTheme = 'linen'; // 'linen' (#f4efe7 / #8c9dad) ou 'smoky' (#8c9dad / #f4efe7)
+    let activeProjectFilter = 'Tous';
+    let customPolaroidUrl = null;
+    try {
+      customPolaroidUrl = localStorage.getItem(PHOTO_STORAGE_KEY);
+    } catch (e) {
+      customPolaroidUrl = null;
+    }
+    let showPhotoUrlInput = false;
+    let starObjects = [];
+    let bubbleTimeout = null;
+
+    const STAR_FACTS = [
+      "Piano depuis l'âge de 6 ans",
+      "6 mois d'échange à Dublin (Irlande)",
+      "5 mois de stage au Canada",
+      "Double diplôme EMLV & IIM",
+      "SQL, Python, Tableau & Power BI",
+      "Voyages : Canada, Japon, Malaisie, Irlande, Europe",
+      "Bénévole RH chez Association AIDA",
+      "Permis B • Paris & Île-de-France",
+      "2 ans d'alternance chez Société Générale",
+      "Automatisation no-code avec Make"
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. DONNÉES COMPLÈTES DES 7 PROJETS DE MATHILDE
+    // -----------------------------------------------------------------------
+    const PROJECTS = [
+      {
+        id: 'ecom-insights',
+        title: 'Analyse de performance & insights clients (600k+ transactions)',
+        category: 'Data & BI',
+        year: '2025',
+        metrics: '600 000+ transactions • 8 000+ clients',
+        summary: 'Exploration approfondie de jeux de données clients, produits et transactions afin d’évaluer la performance commerciale, la saisonnalité des ventes et les comportements d’achat par âge.',
+        context: 'Projet d’analyse marketing basé sur trois datasets e-commerce volumineux (clients, catalogue produits et plus de 600 000 transactions) pour mesurer la dynamique commerciale.',
+        objective: 'Nettoyer et croiser les tables, analyser la saisonnalité du chiffre d’affaires par catégorie produit et dégager des recommandations marketing.',
+        steps: [
+          'Nettoyage, contrôle qualité et jointure des bases clients (8 000+ profils), produits et transactions (600 000+ lignes).',
+          'Analyse de la structure du catalogue (Catégorie 0 dominante avec 2 300 produits, Catégorie 1 : 750, Catégorie 2 : 245).',
+          'Modélisation de l’évolution mensuelle du chiffre d’affaires par catégorie et identification d’un fort rebond de la Catégorie 1 en fin d’année (> 250 000 €/mois).',
+          'Segmentation des paniers moyens et fréquences d’achat par tranche d’âge.'
+        ],
+        insights: 'Malgré un assortiment trois fois plus restreint que la Catégorie 0, la Catégorie 1 génère le chiffre d’affaires mensuel le plus élevé sur la période hivernale.',
+        skills: ['Python', 'Pandas', 'Data Visualization', 'Analyse exploratoire', 'Storytelling Data'],
+        widget: 'ecom'
+      },
+      {
+        id: 'eurovision-tableau',
+        title: 'Dashboard Tableau — Analyse Eurovision (1998–2010)',
+        category: 'Data & BI',
+        year: '2025',
+        metrics: '12 éditions analysées • Filtres dynamiques',
+        summary: 'Conception d’un tableau de bord interactif sous Tableau permettant d’explorer les tendances de vote, l’impact du chant en anglais et les dynamiques régionales.',
+        context: 'Dataset historique regroupant les résultats du concours Eurovision de 1998 à 2010 par pays, langue d’interprétation et classement final.',
+        objective: 'Offrir une exploration visuelle intuitive des performances par pays et mesurer la corrélation entre langue anglaise et score moyen.',
+        steps: [
+          'Création de graphiques comparatifs dynamiques (classement moyen par pays et fréquence des chansons en anglais).',
+          'Ajout de filtres interactifs par zone géographique et par pays.',
+          'Analyse des regroupements régionaux dans les dynamiques de points.'
+        ],
+        insights: 'Les pays d’Europe de l’Est et scandinaves dominent le classement moyen sur la décennie (Serbie-et-Monténégro 3,33, Serbie 6,30, Ukraine 7,24, Suède 7,95).',
+        skills: ['Tableau', 'Data Visualization', 'Storytelling Data', 'Analyse exploratoire'],
+        widget: 'eurovision'
+      },
+      {
+        id: 'predictive-health',
+        title: 'Analyse prédictive en santé (20 000 dossiers patients)',
+        category: 'Data & BI',
+        year: '2025',
+        metrics: '20 000 dossiers • Python Machine Learning',
+        summary: 'Modélisation prédictive du besoin de suivi médical à partir de 20 000 dossiers patients en Python (Random Forest et régression logistique).',
+        context: 'Exploitation d’une base médicale de 20 000 patients pour anticiper les profils nécessitant un accompagnement médical prioritaire.',
+        objective: 'Comparer la précision prédictive et l’interprétabilité statistique de deux modèles supervisés.',
+        steps: [
+          'Préparation des données, traitement des valeurs manquantes et encodage des variables sous Python.',
+          'Estimation d’une régression logistique (statsmodels / scikit-learn) pour quantifier l’impact de chaque variable clinique.',
+          'Entraînement d’un classifieur Random Forest et évaluation des performances (matrice de confusion, précision, rappel).'
+        ],
+        insights: 'Double approche alliant la lisibilité statistique de la régression logistique et la robustesse non-linéaire du Random Forest.',
+        skills: ['Python', 'scikit-learn', 'statsmodels', 'Random Forest', 'Régression logistique'],
+        widget: null
+      },
+      {
+        id: 'make-automation',
+        title: 'Automatisation & Reporting Data (Make)',
+        category: 'Automatisation & E-com',
+        year: '2025',
+        metrics: 'Scénarios Make • Tableaux de bord KPIs',
+        summary: 'Extraction automatisée des flux de commandes e-commerce via Make et alimentation continue de tableaux de bord de suivi de performance.',
+        context: 'Suppression des retraitements manuels d’exports de commandes e-commerce afin de fiabiliser le suivi quotidien des ventes.',
+        objective: 'Automatiser la collecte, la normalisation et la restitution des indicateurs commerciaux.',
+        steps: [
+          'Création de scénarios automatisés sous Make déclenchés à chaque nouvelle commande.',
+          'Nettoyage, formatage et synchronisation des données vers la base de reporting.',
+          'Conception d’un tableau de bord de pilotage du chiffre d’affaires, des volumes et du panier moyen.'
+        ],
+        insights: 'Élimination des erreurs de saisie manuelle et mise à disposition immédiate des KPIs commerciaux.',
+        skills: ['Make', 'Automatisation', 'Data Reporting', 'KPIs E-commerce'],
+        widget: 'make'
+      },
+      {
+        id: 'shopify-little-secret',
+        title: 'Boutique E-commerce Shopify — Little Secret',
+        category: 'Automatisation & E-com',
+        year: '2025',
+        metrics: 'Boutique complète • Univers Blind Box',
+        summary: 'Création d’une boutique en ligne Shopify spécialisée dans les figurines "Blind Box" (type Pop Mart : Skull Panda, Hirono), UX design et tunnel de paiement.',
+        context: 'Projet académique de création e-commerce autour de l’univers de collection Pop Mart et des boîtes surprises.',
+        objective: 'Structurer le catalogue, soigner l’identité visuelle et optimiser le parcours d’achat mobile et desktop.',
+        steps: [
+          'Architecture des collections, navigation et filtres produits.',
+          'Rédaction et mise en scène des fiches produits (séries Skull Panda L’Impressionnisme, The Mirage, Hirono The Pianist).',
+          'Configuration complète du parcours client, panier et tunnel de paiement.'
+        ],
+        insights: 'Maîtrise opérationnelle de la logique e-commerce, du merchandising digital et de l’ergonomie de conversion.',
+        skills: ['Shopify', 'UX Design', 'E-commerce', 'Merchandising Digital'],
+        widget: null
+      },
+      {
+        id: 'quai-branly-ia',
+        title: 'Plan de communication & IA — Musée du Quai Branly',
+        category: 'Création & Marketing',
+        year: '2024',
+        metrics: 'Stratégie multicanale • IA générative',
+        summary: 'Élaboration d’une stratégie de communication innovante intégrant l’intelligence artificielle pour valoriser les expositions du Musée du Quai Branly.',
+        context: 'Renforcer l’attractivité du musée auprès de nouveaux publics à travers des expériences culturelles immersives.',
+        objective: 'Concevoir un plan de communication 360° et produire des supports visuels créatifs assistés par IA.',
+        steps: [
+          'Analyse du positionnement culturel du musée et segmentation des audiences.',
+          'Création de deux concepts événementiels : "Immersive Exhibition" (illuminations sur la façade du musée) et "Chasse aux Œufs" culturelle de Pâques.',
+          'Production des affiches promotionnelles via outils d’IA générative et retouche graphique.'
+        ],
+        insights: 'Alliance entre stratégie marketing culturelle et maîtrise concrète des outils d’IA créative.',
+        skills: ['Stratégie de communication', 'Marketing culturel', 'Outils IA', 'Direction artistique'],
+        widget: null
+      },
+      {
+        id: 'branding-ecoral-negre',
+        title: 'Identité visuelle MN, Infographie ECORAL & Supports Ets Negre',
+        category: 'Création & Marketing',
+        year: '2021 – 2023',
+        metrics: 'Charte graphique MN • Hackathon ODD • Print',
+        summary: 'Création du monogramme MN (Illustrator/Photoshop & mockups), infographie environnementale ECORAL (Hackathon ODD) et brochures/emailings Ets Negre.',
+        context: 'Trois réalisations graphiques et éditoriales alliant construction d’identité visuelle, synthèse de données environnementales et communication commerciale.',
+        objective: 'Hiérarchiser des informations complexes et concevoir des supports cohérents orientés clarté et conversion.',
+        steps: [
+          'Identité visuelle MN (2023) : conception du logo initiales MN sous Illustrator/Photoshop, charte graphique et mockups (t-shirt, pin’s, cadre).',
+          'Infographie ECORAL (2021) : synthèse visuelle des chiffres clés sur les récifs coralliens en Guadeloupe (43 % à 52 % disparus, 1/3 des espèces marines).',
+          'Supports Ets Negre (2021) : conception de dépliants commerciaux et de 3 campagnes d’emailing de réactivation.'
+        ],
+        insights: 'Capacité à transformer des données brutes et un positionnement de marque en narrations visuelles claires.',
+        skills: ['Illustrator', 'Photoshop', 'Canva', 'Branding', 'Infographie', 'Emailing'],
+        widget: null
+      }
+    ];
+
+    // Données graphiques Projet 1 (E-commerce)
+    const ECOM_DATA = {
+      months: ['Avr 21', 'Juil 21', 'Oct 21', 'Jan 22', 'Avr 22', 'Juil 22', 'Oct 22', 'Jan 23'],
+      cat0: [204000, 144000, 198000, 164000, 191000, 177000, 187000, 181000],
+      cat1: [156000, 150000, 34000, 255000, 206000, 211000, 200000, 210000],
+      cat2: [115000, 151000, 88000, 105000, 123000, 129000, 121000, 126000],
+      products: [
+        { name: 'Catégorie 0', count: 2300, pct: 92 },
+        { name: 'Catégorie 1', count: 750, pct: 32 },
+        { name: 'Catégorie 2', count: 245, pct: 12 }
+      ]
+    };
+
+    // Données Projet 2 (Eurovision)
+    const EUROVISION_DATA = [
+      { country: 'Serbie-et-Monténégro', rank: 3.33, en: 0, region: 'Europe de l’Est' },
+      { country: 'Serbie', rank: 6.30, en: 2, region: 'Europe de l’Est' },
+      { country: 'Arménie', rank: 6.80, en: 10, region: 'Europe de l’Est' },
+      { country: 'Ukraine', rank: 7.24, en: 17, region: 'Europe de l’Est' },
+      { country: 'Russie', rank: 7.57, en: 16, region: 'Europe de l’Est' },
+      { country: 'Suède', rank: 7.95, en: 19, region: 'Scandinavie' },
+      { country: 'Danemark', rank: 9.74, en: 19, region: 'Scandinavie' },
+      { country: 'Norvège', rank: 11.89, en: 15, region: 'Scandinavie' },
+      { country: 'Irlande', rank: 13.44, en: 18, region: 'Europe de l’Ouest' },
+      { country: 'France', rank: 16.73, en: 5, region: 'Europe de l’Ouest' }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. MOTEUR D'ÉTOILES 5 BRANCHES FLOTTANTES & INTERACTIVES
+    // -----------------------------------------------------------------------
+    function createFivePointStarSvg(size) {
+      return `
+        <svg class="floating-star-svg" width="${size}" height="${size}" viewBox="0 0 32 32">
+          <polygon points="16,1.8 20.1,10.7 29.8,11.9 22.6,18.6 24.5,28.2 16,23.5 7.5,28.2 9.4,18.6 2.2,11.9 11.9,10.7" />
+        </svg>
+      `;
+    }
+
+    function initFloatingStars() {
+      const field = document.getElementById('stars-field');
+      field.innerHTML = '';
+      starObjects = [];
+
+      const positions = [
+        { x: 6, y: 12 }, { x: 18, y: 8 }, { x: 84, y: 11 }, { x: 93, y: 19 },
+        { x: 4, y: 31 }, { x: 13, y: 44 }, { x: 91, y: 36 }, { x: 86, y: 52 },
+        { x: 7, y: 63 }, { x: 15, y: 78 }, { x: 92, y: 71 }, { x: 83, y: 86 },
+        { x: 28, y: 14 }, { x: 72, y: 15 }, { x: 35, y: 90 }, { x: 66, y: 89 },
+        { x: 50, y: 9 },  { x: 8, y: 91 },  { x: 94, y: 92 }, { x: 24, y: 55 },
+        { x: 77, y: 60 }, { x: 49, y: 93 }
+      ];
+
+      positions.forEach((pos, idx) => {
+        const size = 14 + (idx % 4) * 5;
+        const el = document.createElement('div');
+        el.className = 'floating-star-wrap';
+        el.style.left = `${pos.x}%`;
+        el.style.top = `${pos.y}%`;
+        el.style.setProperty('--dur', `${5.5 + (idx % 5) * 1.2}s`);
+        el.style.setProperty('--delay', `${-(idx * 0.65)}s`);
+        el.style.setProperty('--dx', `${(idx % 2 === 0 ? 1 : -1) * (8 + (idx % 6))}px`);
+        el.style.setProperty('--dy', `${(idx % 3 === 0 ? -1 : 1) * (10 + (idx % 7))}px`);
+        el.style.setProperty('--rot-a', `${-12 + (idx % 5) * 3}deg`);
+        el.style.setProperty('--rot-b', `${10 + (idx % 4) * 4}deg`);
+        el.title = 'Clique sur moi';
+        el.innerHTML = createFivePointStarSvg(size);
+
+        const fact = STAR_FACTS[idx % STAR_FACTS.length];
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          triggerStarClick(e.clientX, e.clientY, fact);
+        });
+
+        field.appendChild(el);
+        starObjects.push({
+          el,
+          baseX: pos.x,
+          baseY: pos.y,
+          depth: 0.4 + (idx % 4) * 0.25
+        });
+      });
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+
+      starObjects.forEach((star) => {
+        const offsetX = nx * 18 * star.depth;
+        const offsetY = ny * 18 * star.depth;
+        star.el.style.transform = `translate3d(${offsetX.toFixed(1)}px, ${offsetY.toFixed(1)}px, 0)`;
+      });
+    });
+
+    function triggerStarClick(x, y, factText) {
+      createMiniBurst(x, y, 7);
+
+      const bubble = document.getElementById('star-fact-bubble');
+      const clampedX = Math.max(170, Math.min(window.innerWidth - 170, x));
+      const clampedY = Math.max(90, y);
+
+      bubble.textContent = factText;
+      bubble.style.left = `${clampedX}px`;
+      bubble.style.top = `${clampedY}px`;
+      bubble.classList.add('visible');
+
+      clearTimeout(bubbleTimeout);
+      bubbleTimeout = setTimeout(() => {
+        bubble.classList.remove('visible');
+      }, 2800);
+    }
+
+    function createMiniBurst(x, y, count) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4);
+        const dist = 34 + Math.random() * 36;
+        const bx = Math.cos(angle) * dist;
+        const by = Math.sin(angle) * dist;
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 32 32');
+        svg.setAttribute('width', '13');
+        svg.setAttribute('height', '13');
+        svg.classList.add('burst-star');
+        svg.style.left = `${x}px`;
+        svg.style.top = `${y}px`;
+        svg.style.setProperty('--bx', `${bx.toFixed(1)}px`);
+        svg.style.setProperty('--by', `${by.toFixed(1)}px`);
+
+        const poly = document.createElementNS(svgNS, 'polygon');
+        poly.setAttribute('points', '16,1.8 20.1,10.7 29.8,11.9 22.6,18.6 24.5,28.2 16,23.5 7.5,28.2 9.4,18.6 2.2,11.9 11.9,10.7');
+        svg.appendChild(poly);
+        document.body.appendChild(svg);
+
+        setTimeout(() => svg.remove(), 900);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. BASCULE DE THÈME : LINEN (#f4efe7) <-> SMOKY BLUE (#8c9dad)
+    // -----------------------------------------------------------------------
+    function toggleTheme() {
+      const body = document.body;
+      const label = document.getElementById('theme-label');
+      const swatch = document.getElementById('theme-swatch');
+
+      if (currentTheme === 'linen') {
+        currentTheme = 'smoky';
+        body.classList.add('theme-smoky');
+        label.textContent = 'Linen';
+        swatch.style.background = '#f4efe7';
+        showToast('Mode Smoky Blue (#8c9dad) activé');
+      } else {
+        currentTheme = 'linen';
+        body.classList.remove('theme-smoky');
+        label.textContent = 'Smoky Blue';
+        swatch.style.background = '#8c9dad';
+        showToast('Mode Linen (#f4efe7) activé');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. NAVIGATION ENTRE LES 4 DOSSIERS
+    // -----------------------------------------------------------------------
+    function navigate(viewName) {
+      currentView = viewName;
+      const backBtn = document.getElementById('back-home-btn');
+      backBtn.style.display = viewName === 'home' ? 'none' : 'inline-flex';
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderView() {
+      const stage = document.getElementById('app-stage');
+      if (currentView === 'home') stage.innerHTML = renderHome();
+      else if (currentView === 'about') stage.innerHTML = renderAbout();
+      else if (currentView === 'projects') stage.innerHTML = renderProjects();
+      else if (currentView === 'experience') stage.innerHTML = renderExperience();
+      else if (currentView === 'education') stage.innerHTML = renderEducation();
+    }
+
+    function binderClipIcon() {
+      return `
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" style="display:block;margin:-26px auto 4px;">
+          <path d="M14 14V7a6 6 0 0112 0v7" stroke="var(--ink-display)" stroke-width="2" stroke-linecap="round"/>
+          <rect x="9" y="13" width="22" height="13" rx="2.5" fill="var(--ink-display)"/>
+          <rect x="10" y="23" width="20" height="3" rx="1.5" fill="var(--bg-main)"/>
+        </svg>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. VUE ACCUEIL : HERO INSTRUMENT SERIF & 4 DOSSIERS DE MÊME TAILLE
+    // -----------------------------------------------------------------------
+    function renderHome() {
+      return `
+        <div class="view-animate">
+          <section class="hero-section">
+            <p class="editorial-sub">DATA ANALYST & MARKETING DIGITAL</p>
+            <h1 class="display-title hero-headline">
+              hi, i'm <span class="font-serif-italic">Mathilde</span>
+            </h1>
+            <p class="hero-tagline">Créativité stratégique & analyse orientée performance</p>
+            <p class="hero-desc">
+              Diplômée d'un double <strong>Master Marketing Digital & Data Analytics (EMLV & IIM)</strong> avec <strong>2 ans d'expérience chez Société Générale</strong>. Cliquez sur un dossier pour explorer mon parcours.
+            </p>
+          </section>
+
+          <!-- 4 DOSSIERS TACTILES DE MÊME TAILLE -->
+          <section class="folders-grid" aria-label="Dossiers du portfolio">
+            
+            <!-- Dossier 01 : À propos -->
+            <button class="folder-card" style="--tilt:-1.4deg;" onclick="navigate('about')">
+              <span class="folder-tab">01 • À propos</span>
+              <div class="folder-body">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="font-hand" style="font-size:1.35rem;color:var(--ink-display);">qui suis-je ?</span>
+                  <span style="font-size:0.85rem;color:var(--ink-display);">↗</span>
+                </div>
+                <div class="folder-preview-strip">
+                  <strong>Double Master</strong> EMLV & IIM • Paris<br/>
+                  Disponible CDI • Permis B
+                </div>
+                <div>
+                  <h2 class="folder-title">À propos</h2>
+                  <p class="folder-sub">Polaroid, biographie, compétences & centres d'intérêt</p>
+                </div>
+              </div>
+            </button>
+
+            <!-- Dossier 02 : Projets -->
+            <button class="folder-card" style="--tilt:1.3deg;" onclick="navigate('projects')">
+              <span class="folder-tab">02 • Projets</span>
+              <div class="folder-body">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="font-hand" style="font-size:1.35rem;color:var(--ink-display);">data viz & créa</span>
+                  <span style="font-size:0.85rem;color:var(--ink-display);">↗</span>
+                </div>
+                <div class="folder-preview-strip">
+                  <strong>7 projets</strong> : Python, Tableau, Make, Shopify & IA
+                </div>
+                <div>
+                  <h2 class="folder-title">Projets</h2>
+                  <p class="folder-sub">Études de cas interactives & graphiques</p>
+                </div>
+              </div>
+            </button>
+
+            <!-- Dossier 03 : Expériences -->
+            <button class="folder-card" style="--tilt:-1.1deg;" onclick="navigate('experience')">
+              <span class="folder-tab">03 • Expériences</span>
+              <div class="folder-body">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="font-hand" style="font-size:1.35rem;color:var(--ink-display);">parcours pro</span>
+                  <span style="font-size:0.85rem;color:var(--ink-display);">↗</span>
+                </div>
+                <div class="folder-preview-strip">
+                  <strong>Agence Slink</strong> (2025) • <strong>Société Générale</strong> (2023–25)
+                </div>
+                <div>
+                  <h2 class="folder-title">Expériences</h2>
+                  <p class="folder-sub">Alternance en banque, freelance & stages internationaux</p>
+                </div>
+              </div>
+            </button>
+
+            <!-- Dossier 04 : Formation -->
+            <button class="folder-card" style="--tilt:1.5deg;" onclick="navigate('education')">
+              <span class="folder-tab">04 • Formation</span>
+              <div class="folder-body">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="font-hand" style="font-size:1.35rem;color:var(--ink-display);">cursus & diplômes</span>
+                  <span style="font-size:0.85rem;color:var(--ink-display);">↗</span>
+                </div>
+                <div class="folder-preview-strip">
+                  <strong>EMLV & IIM</strong> (2023–25) • <strong>Dublin</strong> (2022)
+                </div>
+                <div>
+                  <h2 class="folder-title">Formation</h2>
+                  <p class="folder-sub">Parcours académique, échange & certifications</p>
+                </div>
+              </div>
+            </button>
+
+          </section>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. VUE 01 : À PROPOS (POLAROID, BIO, COMPÉTENCES & ENGAGEMENT)
+    // -----------------------------------------------------------------------
+    function normalizeImageUrl(rawUrl) {
+      const trimmed = (rawUrl || '').trim();
+      if (!trimmed) return '';
+      const driveFileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (driveFileMatch && driveFileMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${driveFileMatch[1]}`;
+      }
+      const driveOpenMatch = trimmed.match(/drive\.google\.com\/open\?id=([^&]+)/);
+      if (driveOpenMatch && driveOpenMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${driveOpenMatch[1]}`;
+      }
+      return trimmed;
+    }
+
+    function saveCustomPhoto(url, toastMessage) {
+      customPolaroidUrl = url;
+      try {
+        if (url) localStorage.setItem(PHOTO_STORAGE_KEY, url);
+        else localStorage.removeItem(PHOTO_STORAGE_KEY);
+      } catch (e) {
+        // Ignore les restrictions de stockage en mode privé
+      }
+      renderView();
+      if (toastMessage) showToast(toastMessage);
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        showPhotoUrlInput = false;
+        saveCustomPhoto(e.target.result, 'Photo enregistrée dans le cadre Polaroid');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function togglePhotoUrlForm() {
+      showPhotoUrlInput = !showPhotoUrlInput;
+      renderView();
+    }
+
+    function applyPhotoUrl(event) {
+      event.preventDefault();
+      const input = document.getElementById('polaroid-url-input');
+      if (!input) return;
+      const normalized = normalizeImageUrl(input.value);
+      if (!normalized) return;
+      showPhotoUrlInput = false;
+      saveCustomPhoto(normalized, 'Lien photo appliqué');
+    }
+
+    function resetPolaroidPhoto() {
+      showPhotoUrlInput = false;
+      saveCustomPhoto(null, 'Photo réinitialisée');
+    }
+
+    function renderAbout() {
+      const hardSkills = [
+        'SQL (requêtage & extraction)',
+        'Python (Pandas, scikit-learn, statsmodels)',
+        'Power BI & Tableau',
+        'Excel avancé (TCD)',
+        'Google Analytics',
+        'Automatisation Make',
+        'SharePoint & Shopify',
+        'CRM / ERP (Contal)',
+        'Suite Adobe (Photoshop, Illustrator)',
+        'Canva & CapCut',
+        'Outils IA générative'
+      ];
+
+      const softSkills = [
+        'Esprit analytique',
+        'Créativité stratégique',
+        'Autonomie',
+        'Coordination transverse',
+        'Adaptabilité',
+        'Curiosité'
+      ];
+
+      const activePhotoSrc = customPolaroidUrl || normalizeImageUrl(DEFAULT_PHOTO_URL);
+      const photoMarkup = `
+        <img
+          src="${activePhotoSrc}"
+          alt="Mathilde Nguyen"
+          style="width:100%;height:100%;object-fit:cover;object-position:center 20%;"
+          onerror="this.onerror=null;this.src='https://placehold.co/400x500/ece5da/526577?text=Mathilde+Nguyen';"
+        />
+      `;
+
+      return `
+        <div class="view-animate">
+          <div class="section-header">
+            <div>
+              <p class="editorial-sub">Dossier 01 • Profil & Identité</p>
+              <h1 class="display-title section-title">À propos <span class="font-serif-italic">de moi</span></h1>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <button class="pill-btn" onclick="navigate('projects')">Explorer mes Projets →</button>
+              <button class="pill-btn pill-btn-solid" onclick="openCvModal()">Aperçu CV PDF</button>
+            </div>
+          </div>
+
+          <div class="grid-about" style="margin-bottom:1.5rem;">
+            <!-- Colonne gauche : Cadre Polaroid interactif -->
+            <div style="display:flex;flex-direction:column;gap:1.15rem;align-items:center;">
+              <div class="polaroid-frame">
+                ${binderClipIcon()}
+                <div class="polaroid-photo-box">
+                  ${photoMarkup}
+                </div>
+                <div style="margin-top:0.85rem;text-align:center;">
+                  <p class="font-hand" style="font-size:1.55rem;color:var(--ink-display);line-height:1.1;">
+                    Mathilde Nguyen • Paris
+                  </p>
+                  <p style="font-size:0.74rem;color:var(--ink-muted);margin-top:0.2rem;">
+                    Disponible CDI • Permis B
+                  </p>
+                  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem;margin-top:0.75rem;">
+                    <label class="pill-btn" style="cursor:pointer;padding:0.4rem 0.75rem;font-size:0.74rem;">
+                      <span>Importer photo</span>
+                      <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" style="display:none;" />
+                    </label>
+                    <button type="button" class="pill-btn" style="padding:0.4rem 0.75rem;font-size:0.74rem;" onclick="togglePhotoUrlForm()">
+                      Lien Drive / URL
+                    </button>
+                    ${customPolaroidUrl ? `<button type="button" class="pill-btn" style="padding:0.4rem 0.75rem;font-size:0.74rem;" onclick="resetPolaroidPhoto()">Effacer</button>` : ''}
+                  </div>
+                  ${showPhotoUrlInput ? `
+                    <form onsubmit="applyPhotoUrl(event)" style="margin-top:0.65rem;display:flex;gap:0.35rem;">
+                      <input id="polaroid-url-input" type="url" required class="input-field" style="padding:0.4rem 0.65rem;font-size:0.74rem;" placeholder="Collez un lien Google Drive..." />
+                      <button type="submit" class="pill-btn pill-btn-solid" style="padding:0.4rem 0.7rem;font-size:0.74rem;">OK</button>
+                    </form>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="sticky-note" style="--note-rot:1.2deg;width:100%;max-width:310px;">
+                <p class="editorial-sub" style="margin-bottom:0.35rem;">Passions & Ouverture</p>
+                <p class="font-hand" style="font-size:1.35rem;line-height:1.35;color:var(--ink-body);">
+                  Piano depuis l'âge de 6 ans, montage vidéo & voyages (Canada, Japon, Malaisie, Irlande, Europe)
+                </p>
+              </div>
+            </div>
+
+            <!-- Colonne droite : Biographie, Engagement & Compétences -->
+            <div style="display:flex;flex-direction:column;gap:1.25rem;">
+              <article class="paper-card">
+                <div class="washi-strip"></div>
+                <h2 class="font-serif" style="font-size:1.95rem;color:var(--ink-display);margin-bottom:0.65rem;">
+                  Allier la donnée à la créativité stratégique
+                </h2>
+                <div style="display:flex;flex-direction:column;gap:0.75rem;font-size:0.88rem;line-height:1.68;">
+                  <p>
+                    Je m'appelle <strong>Mathilde NGUYEN</strong>. Récemment diplômée d'un double <strong>Master Marketing Digital & Data Analytics (EMLV & IIM)</strong> et forte de <strong>2 ans d'alternance chez Société Générale</strong>, je conçois des analyses et des outils décisionnels utiles et lisibles.
+                  </p>
+                  <p>
+                    De l'extraction SQL et la modélisation Python jusqu'à la visualisation sous Tableau ou Power BI et l'automatisation via Make, j'aime traduire des enjeux métiers complexes en indicateurs actionnables.
+                  </p>
+                  <p>
+                    <strong>Objectif :</strong> rejoindre une équipe en <strong>CDI à Paris ou en Île-de-France</strong> sur un poste de Data Analyst, BI Analyst ou Marketing Data Analyst.
+                  </p>
+                </div>
+              </article>
+
+              <article class="paper-card">
+                <p class="editorial-sub" style="margin-bottom:0.45rem;">Engagement Associatif</p>
+                <h3 class="font-serif" style="font-size:1.55rem;color:var(--ink-display);margin-bottom:0.3rem;">
+                  Association AIDA — Lutte contre le cancer
+                </h3>
+                <p style="font-size:0.86rem;line-height:1.6;">
+                  <strong>Bénévole Ressources Humaines :</strong> recrutement, accueil et onboarding des nouveaux volontaires, et animation des présentations d'objectifs associatifs.
+                </p>
+              </article>
+
+              <div class="grid-2">
+                <article class="paper-card">
+                  <p class="editorial-sub" style="margin-bottom:0.65rem;">Hard Skills & Outils</p>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.42rem;">
+                    ${hardSkills.map(skill => `<span class="tag-chip">${skill}</span>`).join('')}
+                  </div>
+                </article>
+
+                <article class="paper-card">
+                  <p class="editorial-sub" style="margin-bottom:0.65rem;">Soft Skills</p>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.42rem;">
+                    ${softSkills.map(skill => `<span class="tag-chip">${skill}</span>`).join('')}
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. VUE 02 : PROJETS DATA, AUTOMATISATION & CRÉATION + MODALE
+    // -----------------------------------------------------------------------
+    function setProjectFilter(category) {
+      activeProjectFilter = category;
+      renderView();
+    }
+
+    function renderProjects() {
+      const categories = ['Tous', 'Data & BI', 'Automatisation & E-com', 'Création & Marketing'];
+      const filtered = activeProjectFilter === 'Tous'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.category === activeProjectFilter);
+
+      return `
+        <div class="view-animate">
+          <div class="section-header">
+            <div>
+              <p class="editorial-sub">Dossier 02 • Études de Cas & Data Viz</p>
+              <h1 class="display-title section-title">Mes <span class="font-serif-italic">Projets</span></h1>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+              ${categories.map(cat => `
+                <button
+                  class="pill-btn ${activeProjectFilter === cat ? 'pill-btn-solid' : ''}"
+                  onclick="setProjectFilter('${cat.replace(/'/g, "\\'")}')"
+                >
+                  ${cat}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid-2">
+            ${filtered.map(proj => `
+              <article class="paper-card project-card" onclick="openProjectModal('${proj.id}')">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.65rem;">
+                    <span class="tag-chip" style="font-weight:600;">${proj.category}</span>
+                    <span class="font-hand" style="font-size:1.35rem;color:var(--ink-display);">${proj.year}</span>
+                  </div>
+                  <h2 class="font-serif" style="font-size:1.75rem;color:var(--ink-display);line-height:1.12;margin-bottom:0.45rem;">
+                    ${proj.title}
+                  </h2>
+                  <p style="font-size:0.76rem;font-weight:600;color:var(--ink-muted);margin-bottom:0.65rem;">
+                    ${proj.metrics}
+                  </p>
+                  <p style="font-size:0.86rem;line-height:1.6;margin-bottom:1rem;">
+                    ${proj.summary}
+                  </p>
+                </div>
+
+                <div>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:0.9rem;">
+                    ${proj.skills.map(s => `<span class="tag-chip" style="font-size:0.72rem;">${s}</span>`).join('')}
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding-top:0.7rem;border-top:1px dashed var(--border-soft);font-size:0.8rem;font-weight:600;color:var(--ink-display);">
+                    <span>Ouvrir l'étude de cas</span>
+                    <span>→</span>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function filterEurovisionRegion(region) {
+      const tbody = document.getElementById('eurovision-rows');
+      if (!tbody) return;
+      const rows = region === 'Toutes'
+        ? EUROVISION_DATA
+        : EUROVISION_DATA.filter(item => item.region === region);
+
+      tbody.innerHTML = rows.map(row => `
+        <tr style="border-bottom:1px dashed var(--border-soft);">
+          <td style="padding:0.48rem 0.5rem;font-weight:600;">${row.country}</td>
+          <td style="padding:0.48rem 0.5rem;font-size:0.78rem;color:var(--ink-muted);">${row.region}</td>
+          <td style="padding:0.48rem 0.5rem;font-weight:700;color:var(--ink-display);">${row.rank.toFixed(2)}</td>
+          <td style="padding:0.48rem 0.5rem;">${row.en}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderProjectWidget(widgetType) {
+      if (widgetType === 'ecom') {
+        return `
+          <div style="margin:1.25rem 0;padding:1.1rem;border-radius:18px;background:var(--bg-surface);border:1px dashed var(--border-strong);">
+            <p class="editorial-sub" style="margin-bottom:0.65rem;">Aperçu Analytique • Structure Catalogue & CA Mensuel</p>
+            <div style="display:flex;flex-direction:column;gap:0.55rem;margin-bottom:1rem;">
+              ${ECOM_DATA.products.map(item => `
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:0.2rem;">
+                    <strong>${item.name}</strong>
+                    <span>${item.count} références</span>
+                  </div>
+                  <div style="height:9px;border-radius:999px;background:var(--bg-pill);overflow:hidden;">
+                    <div style="width:${item.pct}%;height:100%;background:var(--ink-display);border-radius:999px;"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:0.76rem;text-align:left;">
+                <thead>
+                  <tr style="border-bottom:1px solid var(--border-soft);color:var(--ink-display);">
+                    <th style="padding:0.4rem;">Période</th>
+                    ${ECOM_DATA.months.map(m => `<th style="padding:0.4rem;">${m}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px dashed var(--border-soft);">
+                    <td style="padding:0.4rem;font-weight:600;">Cat. 0 (€)</td>
+                    ${ECOM_DATA.cat0.map(v => `<td style="padding:0.4rem;">${(v / 1000).toFixed(0)}k</td>`).join('')}
+                  </tr>
+                  <tr style="border-bottom:1px dashed var(--border-soft);">
+                    <td style="padding:0.4rem;font-weight:600;">Cat. 1 (€)</td>
+                    ${ECOM_DATA.cat1.map(v => `<td style="padding:0.4rem;font-weight:700;color:var(--ink-display);">${(v / 1000).toFixed(0)}k</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td style="padding:0.4rem;font-weight:600;">Cat. 2 (€)</td>
+                    ${ECOM_DATA.cat2.map(v => `<td style="padding:0.4rem;">${(v / 1000).toFixed(0)}k</td>`).join('')}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      if (widgetType === 'eurovision') {
+        const regions = ['Toutes', 'Europe de l’Est', 'Scandinavie', 'Europe de l’Ouest'];
+        return `
+          <div style="margin:1.25rem 0;padding:1.1rem;border-radius:18px;background:var(--bg-surface);border:1px dashed var(--border-strong);">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+              <p class="editorial-sub">Explorateur Interactif • Classement Moyen (1998–2010)</p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+                ${regions.map(r => `
+                  <button type="button" class="pill-btn" style="padding:0.28rem 0.65rem;font-size:0.72rem;" onclick="filterEurovisionRegion('${r.replace(/'/g, "\\'")}')">
+                    ${r}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:0.8rem;text-align:left;">
+                <thead>
+                  <tr style="border-bottom:1px solid var(--border-soft);color:var(--ink-display);">
+                    <th style="padding:0.45rem 0.5rem;">Pays</th>
+                    <th style="padding:0.45rem 0.5rem;">Zone</th>
+                    <th style="padding:0.45rem 0.5rem;">Place moy.</th>
+                    <th style="padding:0.45rem 0.5rem;">Titres en anglais</th>
+                  </tr>
+                </thead>
+                <tbody id="eurovision-rows">
+                  ${EUROVISION_DATA.map(row => `
+                    <tr style="border-bottom:1px dashed var(--border-soft);">
+                      <td style="padding:0.48rem 0.5rem;font-weight:600;">${row.country}</td>
+                      <td style="padding:0.48rem 0.5rem;font-size:0.78rem;color:var(--ink-muted);">${row.region}</td>
+                      <td style="padding:0.48rem 0.5rem;font-weight:700;color:var(--ink-display);">${row.rank.toFixed(2)}</td>
+                      <td style="padding:0.48rem 0.5rem;">${row.en}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      if (widgetType === 'make') {
+        const steps = [
+          { step: '01', label: 'Trigger E-commerce', desc: 'Nouvelle commande captée en temps réel' },
+          { step: '02', label: 'Scénario Make', desc: 'Extraction JSON, filtrage & formatage des champs' },
+          { step: '03', label: 'Base Consolidée', desc: 'Alimentation automatique sans saisie manuelle' },
+          { step: '04', label: 'Dashboard KPIs', desc: 'Suivi CA, volumes & panier moyen à jour' }
+        ];
+        return `
+          <div style="margin:1.25rem 0;padding:1.1rem;border-radius:18px;background:var(--bg-surface);border:1px dashed var(--border-strong);">
+            <p class="editorial-sub" style="margin-bottom:0.7rem;">Architecture du Flux Automatisé Make</p>
+            <div class="grid-2" style="gap:0.65rem;">
+              ${steps.map(s => `
+                <div style="padding:0.75rem;border-radius:14px;background:var(--bg-card);border:1px solid var(--border-soft);">
+                  <span class="font-hand" style="font-size:1.25rem;color:var(--ink-display);">Étape ${s.step}</span>
+                  <p style="font-size:0.84rem;font-weight:700;margin:0.15rem 0;">${s.label}</p>
+                  <p style="font-size:0.78rem;color:var(--ink-muted);">${s.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function openProjectModal(projectId) {
+      const proj = PROJECTS.find(p => p.id === projectId);
+      if (!proj) return;
+
+      const content = document.getElementById('project-modal-content');
+      content.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">
+          <span class="tag-chip" style="font-weight:600;">${proj.category}</span>
+          <span class="font-hand" style="font-size:1.45rem;color:var(--ink-display);">${proj.year} • ${proj.metrics}</span>
+        </div>
+
+        <h2 class="font-serif" style="font-size:2.15rem;color:var(--ink-display);line-height:1.08;margin-bottom:0.85rem;">
+          ${proj.title}
+        </h2>
+
+        <div class="grid-2" style="margin-bottom:1rem;">
+          <div style="padding:0.9rem;border-radius:16px;background:var(--bg-surface);border:1px solid var(--border-soft);">
+            <p class="editorial-sub" style="margin-bottom:0.3rem;">Contexte</p>
+            <p style="font-size:0.85rem;line-height:1.58;">${proj.context}</p>
+          </div>
+          <div style="padding:0.9rem;border-radius:16px;background:var(--bg-surface);border:1px solid var(--border-soft);">
+            <p class="editorial-sub" style="margin-bottom:0.3rem;">Objectif</p>
+            <p style="font-size:0.85rem;line-height:1.58;">${proj.objective}</p>
+          </div>
+        </div>
+
+        ${proj.widget ? renderProjectWidget(proj.widget) : ''}
+
+        <div style="margin-bottom:1rem;">
+          <p class="editorial-sub" style="margin-bottom:0.45rem;">Méthodologie & Réalisations</p>
+          <ul style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.38rem;font-size:0.86rem;line-height:1.6;">
+            ${proj.steps.map(step => `<li>${step}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div style="padding:0.9rem 1rem;border-radius:16px;background:var(--bg-pill);border:1px dashed var(--border-strong);margin-bottom:1rem;">
+          <p class="editorial-sub" style="margin-bottom:0.25rem;">Insight & Valeur Ajoutée</p>
+          <p style="font-size:0.86rem;line-height:1.58;font-weight:500;">${proj.insights}</p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+          ${proj.skills.map(skill => `<span class="tag-chip">${skill}</span>`).join('')}
+        </div>
+      `;
+
+      document.getElementById('project-modal').classList.add('open');
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.remove('open');
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. VUE 03 : EXPÉRIENCES (EXCLUSIVEMENT EXPÉRIENCES PROFESSIONNELLES)
+    // -----------------------------------------------------------------------
+    function renderExperience() {
+      const experiences = [
+        {
+          title: 'Agence Slink — Freelance',
+          period: '2025',
+          role: 'Chargée de marketing digital & performance',
+          kpis: ['+25 vidéos social-first', 'Suivi hebdomadaire des KPIs', 'Optimisation portée organique'],
+          bullets: [
+            'Conception, scénarisation et montage de plus de 25 contenus vidéo social-first adaptés aux codes et tendances des plateformes courtes.',
+            'Analyse hebdomadaire des performances (taux d’engagement, rétention des 3 premières secondes, portée organique et taux de complétion) pour ajuster les formats.',
+            'Mise en place de tests A/B sur les accroches (hooks) et rythmes de montage afin d’accroître la visibilité organique des comptes accompagnés.',
+            'Structuration d’un tableau de bord de suivi éditorial et analytique pour orienter les décisions créatives par la donnée.'
+          ]
+        },
+        {
+          title: 'Société Générale — Alternance (2 ans)',
+          period: 'Sept. 2023 – Sept. 2025',
+          role: 'Chargée de Projets Digitaux, Support relation client & Formation',
+          kpis: ['24 mois en environnement bancaire', '3 hubs internationaux formés', '+15 modes opératoires', '4 pôles coordonnés'],
+          bullets: [
+            'Pilotage de la performance & SLA : suivi quotidien des indicateurs de qualité de service, analyse des délais de traitement et gestion des workflows d’onboarding pour plusieurs centaines de clients B2B (périmètre BDDF & Post-Trade).',
+            'Déploiement d’offres financières & fiabilisation Data : coordination transverse entre 4 pôles (équipes commerciales, Middle Office, Conformité et IT) autour des plateformes SG Markets et SG Confirmation pour fiabiliser les référentiels clients.',
+            'Conduite du changement à l’international : rédaction de plus de 15 modes opératoires et supports pédagogiques, et animation de formations auprès de 3 hubs internationaux (Bucarest, Bangalore, Varsovie).',
+            'Amélioration continue : identification des points de friction dans les parcours d’intégration B2B et contribution aux chantiers digitaux d’automatisation du suivi client.'
+          ]
+        },
+        {
+          title: 'Confort Expert (Canada) — Stage international (5 mois)',
+          period: 'Mars 2023 – Juil. 2023',
+          role: 'Coordinatrice Ingénierie Pédagogique & Processus',
+          kpis: ['100 % centralisé sur SharePoint', '3 référentiels bilingues FR / EN', 'CRM / ERP Contal'],
+          bullets: [
+            'Audit et refonte documentaire : restructuration et centralisation à 100 % de la base de connaissances métier sur SharePoint avec création d’un système de suivi des mises à jour.',
+            'Ingénierie pédagogique bilingue (FR / EN) : conception de 3 référentiels complets (guide d’accueil nouvel employé, guide de formation multi-services et manuel des procédures opérationnelles).',
+            'Accompagnement SI & CRM/ERP : modélisation des parcours d’intégration et formation des équipes ventes et relation client à l’exploitation quotidienne de l’outil Contal.'
+          ]
+        },
+        {
+          title: 'Ets Negre — Stage (2 mois)',
+          period: 'Mai 2021 – Juil. 2021',
+          role: 'Assistante Marketing Opérationnel',
+          kpis: ['Base clients segmentée (Excel)', '3 variantes d’emailing', '4 pôles d’expertise valorisés'],
+          bullets: [
+            'Nettoyage & segmentation Data sous Excel : extraction, dédoublonnage, qualification et segmentation de la base clients selon l’historique de facturation et les zones géographiques.',
+            'Campagnes de réactivation ciblées : conception rédactionnelle et graphique de 3 variantes d’emailing (rappels d’entretien annuel) et suivi des relances pour stimuler le renouvellement des contrats.',
+            'Supports commerciaux : création de brochures et flyers (Adobe Creative Suite, Canva) structurant l’offre des 4 pôles de l’entreprise (installation, maintenance, combustibles, traitement de l’eau).'
+          ]
+        }
+      ];
+
+      return `
+        <div class="view-animate">
+          <div class="section-header">
+            <div>
+              <p class="editorial-sub">Dossier 03 • Parcours Professionnel</p>
+              <h1 class="display-title section-title">Mes <span class="font-serif-italic">Expériences</span></h1>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <button class="pill-btn" onclick="navigate('education')">Voir ma Formation →</button>
+              <button class="pill-btn pill-btn-solid" onclick="openCvModal()">Aperçu CV PDF</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:1.25rem;">
+            ${experiences.map(exp => `
+              <article class="paper-card">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+                  <h2 class="font-serif" style="font-size:1.85rem;color:var(--ink-display);">${exp.title}</h2>
+                  <span class="tag-chip" style="font-weight:600;">${exp.period}</span>
+                </div>
+                <p style="font-size:0.86rem;font-weight:600;margin-bottom:0.65rem;">${exp.role}</p>
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.85rem;">
+                  ${exp.kpis.map(kpi => `<span class="tag-chip" style="font-size:0.74rem;font-weight:600;color:var(--ink-display);border-color:var(--border-strong);">${kpi}</span>`).join('')}
+                </div>
+                <ul style="padding-left:1.15rem;display:flex;flex-direction:column;gap:0.42rem;font-size:0.86rem;line-height:1.62;">
+                  ${exp.bullets.map(b => `<li>${b}</li>`).join('')}
+                </ul>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. VUE 04 : FORMATION (EXCLUSIVEMENT CURSUS ACADÉMIQUE & CERTIFICATIONS)
+    // -----------------------------------------------------------------------
+    function renderEducation() {
+      const education = [
+        {
+          period: '2023 – 2025',
+          degree: 'Master Digital Marketing & Data Analytics (Bi-cursus)',
+          school: 'EMLV & IIM — Pôle Léonard de Vinci (Paris La Défense)',
+          details: 'Enseignements clés : Data Visualization, SQL, Python, Machine Learning, analyse statistique, stratégie digitale et marketing stratégique.'
+        },
+        {
+          period: '2022 (6 mois)',
+          degree: 'Échange Universitaire International',
+          school: 'Dorset College — Dublin, Irlande',
+          details: 'Immersion académique anglophone de 6 mois en management international, communication et environnement multiculturel.'
+        },
+        {
+          period: '2020 – 2023',
+          degree: 'Programme Grande École',
+          school: 'EMLV — École de Management Léonard de Vinci',
+          details: 'Socle généraliste en gestion, finance, marketing, gestion de projet et transformation digitale.'
+        }
+      ];
+
+      const certifications = [
+        { name: 'Google Analytics & Data', issuer: 'Google' },
+        { name: 'Fondamentaux du Marketing Numérique', issuer: 'Google' },
+        { name: 'Design Thinking Certificate', issuer: 'Innovation & Méthodologie' }
+      ];
+
+      return `
+        <div class="view-animate">
+          <div class="section-header">
+            <div>
+              <p class="editorial-sub">Dossier 04 • Diplômes & Certifications</p>
+              <h1 class="display-title section-title">Ma <span class="font-serif-italic">Formation</span></h1>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <button class="pill-btn" onclick="navigate('experience')">Voir mes Expériences →</button>
+              <button class="pill-btn pill-btn-solid" onclick="openCvModal()">Aperçu CV PDF</button>
+            </div>
+          </div>
+
+          <!-- Cartes de diplômes suspendues avec pinces à dessin -->
+          <div class="snapshot-grid" style="margin-bottom:1.75rem;">
+            ${education.map(ed => `
+              <article class="paper-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                  ${binderClipIcon()}
+                  <span class="font-hand" style="font-size:1.5rem;color:var(--ink-display);display:block;margin-bottom:0.2rem;">${ed.period}</span>
+                  <h2 class="font-serif" style="font-size:1.7rem;color:var(--ink-display);line-height:1.12;margin-bottom:0.4rem;">
+                    ${ed.degree}
+                  </h2>
+                  <p style="font-size:0.8rem;font-weight:600;color:var(--ink-muted);margin-bottom:0.65rem;">
+                    ${ed.school}
+                  </p>
+                </div>
+                <p style="font-size:0.84rem;line-height:1.58;padding-top:0.65rem;border-top:1px dashed var(--border-soft);">
+                  ${ed.details}
+                </p>
+              </article>
+            `).join('')}
+          </div>
+
+          <!-- Certifications & Langues -->
+          <div class="grid-2">
+            <div class="paper-card">
+              <div class="washi-strip"></div>
+              <p class="editorial-sub" style="margin-bottom:0.6rem;">Certifications Obtenues</p>
+              <div style="display:flex;flex-direction:column;gap:0.55rem;">
+                ${certifications.map(c => `
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:0.55rem 0.85rem;border-radius:12px;background:var(--bg-surface);border:1px solid var(--border-soft);font-size:0.84rem;">
+                    <strong>${c.name}</strong>
+                    <span class="tag-chip" style="font-size:0.72rem;">${c.issuer}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="paper-card">
+              <div class="washi-strip" style="transform:rotate(1.4deg);"></div>
+              <p class="editorial-sub" style="margin-bottom:0.6rem;">Langues & Ouverture Internationale</p>
+              <div style="display:flex;flex-direction:column;gap:0.65rem;font-size:0.86rem;line-height:1.58;">
+                <p><strong>Français :</strong> Langue maternelle (rédaction de modes opératoires, supports pédagogiques et reporting).</p>
+                <p><strong>Anglais :</strong> Courant — échange universitaire de 6 mois à Dublin (Dorset College) et coordination quotidienne avec des équipes internationales (Bucarest, Bangalore, Varsovie).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleCompactContactForm() {
+      const drawer = document.getElementById('compact-contact-drawer');
+      const btn = document.getElementById('toggle-contact-form-btn');
+      const isHidden = drawer.style.display === 'none' || drawer.style.display === '';
+      drawer.style.display = isHidden ? 'block' : 'none';
+      btn.textContent = isHidden ? 'Fermer le formulaire' : 'Envoyer un message';
+    }
+
+    function handleQuickMail(e) {
+      e.preventDefault();
+      const sender = document.getElementById('mail-sender').value.trim();
+      const subject = document.getElementById('mail-subject').value;
+      const body = document.getElementById('mail-body').value.trim();
+
+      const fullSubject = encodeURIComponent(`${subject} — ${sender}`);
+      const fullBody = encodeURIComponent(`${body}\n\nCordialement,\n${sender}`);
+
+      showToast('Ouverture de votre messagerie avec l’email pré-rempli...');
+      window.location.href = `mailto:mathilde.rsb@gmail.com?subject=${fullSubject}&body=${fullBody}`;
+    }
+
+    function copyComposedMessage() {
+      const sender = document.getElementById('mail-sender')?.value.trim() || 'Recruteur';
+      const subject = document.getElementById('mail-subject')?.value || 'Opportunité';
+      const body = document.getElementById('mail-body')?.value.trim() || 'Bonjour Mathilde, nous souhaiterions échanger avec vous.';
+      const fullText = `Objet : ${subject}\n\n${body}\n\nCordialement,\n${sender}`;
+      copyText(fullText, 'Message copié dans le presse-papiers');
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. UTILITAIRES : MODALE CV, COPIE PRESSE-PAPIERS & TOAST
+    // -----------------------------------------------------------------------
+    function openCvModal() {
+      document.getElementById('cv-modal').classList.add('open');
+    }
+
+    function closeCvModal() {
+      document.getElementById('cv-modal').classList.remove('open');
+    }
+
+    function copyText(text, label) {
+      const tmp = document.createElement('input');
+      tmp.value = text;
+      document.body.appendChild(tmp);
+      tmp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} (${text})`);
+      } catch (err) {
+        showToast(text);
+      }
+      document.body.removeChild(tmp);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeCvModal();
+      }
+    });
+
+    // Initialisation au chargement
+    window.addEventListener('DOMContentLoaded', () => {
+      initFloatingStars();
+      renderView();
+    });
+  </script>
+</body>
+</html>
